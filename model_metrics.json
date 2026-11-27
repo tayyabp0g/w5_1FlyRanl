@@ -1,0 +1,137 @@
+{
+  "assignment": "w05_model",
+  "lane": "refresh_content_opportunity_scoring",
+  "data": "starter_csv_30000_rows",
+  "split": "StratifiedGroupKFold(5, shuffle, seed=42) grouped by client_id",
+  "seed": 42,
+  "sklearn": "1.9.1",
+  "base_rate": 0.5421,
+  "recommended_model": "random_forest",
+  "selection_rule": "simplest model within 0.01 mean average precision of the best",
+  "mean_over_folds": {
+    "dummy_constant": {
+      "auc": 0.5,
+      "avg_precision": 0.5503,
+      "p@50": 0.436,
+      "p@100": 0.444,
+      "p@500": 0.5364
+    },
+    "baseline_w04": {
+      "auc": 0.5183,
+      "avg_precision": 0.5531,
+      "p@50": 0.484,
+      "p@100": 0.474,
+      "p@500": 0.588
+    },
+    "logistic_regression": {
+      "auc": 0.6796,
+      "avg_precision": 0.6909,
+      "p@50": 0.784,
+      "p@100": 0.778,
+      "p@500": 0.7584
+    },
+    "decision_tree_d3": {
+      "auc": 0.6331,
+      "avg_precision": 0.6319,
+      "p@50": 0.552,
+      "p@100": 0.546,
+      "p@500": 0.6064
+    },
+    "random_forest": {
+      "auc": 0.6895,
+      "avg_precision": 0.7079,
+      "p@50": 0.888,
+      "p@100": 0.846,
+      "p@500": 0.7804
+    },
+    "gradient_boosting": {
+      "auc": 0.697,
+      "avg_precision": 0.7135,
+      "p@50": 0.88,
+      "p@100": 0.856,
+      "p@500": 0.7948
+    }
+  },
+  "sd_over_folds": {
+    "dummy_constant": {
+      "auc": 0.0,
+      "avg_precision": 0.0499,
+      "p@50": 0.1071,
+      "p@100": 0.1081,
+      "p@500": 0.131
+    },
+    "baseline_w04": {
+      "auc": 0.0218,
+      "avg_precision": 0.0453,
+      "p@50": 0.1664,
+      "p@100": 0.129,
+      "p@500": 0.0826
+    },
+    "logistic_regression": {
+      "auc": 0.0429,
+      "avg_precision": 0.0499,
+      "p@50": 0.0518,
+      "p@100": 0.0773,
+      "p@500": 0.0347
+    },
+    "decision_tree_d3": {
+      "auc": 0.0621,
+      "avg_precision": 0.0516,
+      "p@50": 0.2633,
+      "p@100": 0.2503,
+      "p@500": 0.1626
+    },
+    "random_forest": {
+      "auc": 0.058,
+      "avg_precision": 0.0576,
+      "p@50": 0.0657,
+      "p@100": 0.0691,
+      "p@500": 0.0951
+    },
+    "gradient_boosting": {
+      "auc": 0.0572,
+      "avg_precision": 0.0598,
+      "p@50": 0.051,
+      "p@100": 0.0716,
+      "p@500": 0.094
+    }
+  },
+  "static_only_mean": {
+    "logistic_regression": {
+      "auc": 0.608,
+      "avg_precision": 0.6248,
+      "p@50": 0.636,
+      "p@100": 0.618,
+      "p@500": 0.6348
+    },
+    "decision_tree_d3": {
+      "auc": 0.5582,
+      "avg_precision": 0.5864,
+      "p@50": 0.452,
+      "p@100": 0.474,
+      "p@500": 0.5544
+    },
+    "random_forest": {
+      "auc": 0.5584,
+      "avg_precision": 0.5989,
+      "p@50": 0.6,
+      "p@100": 0.634,
+      "p@500": 0.6372
+    },
+    "gradient_boosting": {
+      "auc": 0.5533,
+      "avg_precision": 0.5957,
+      "p@50": 0.556,
+      "p@100": 0.59,
+      "p@500": 0.6412
+    }
+  },
+  "top_permutation_features": [
+    "avg_position",
+    "content_age_days",
+    "days_with_impressions",
+    "log_clicks_90d",
+    "log_impressions_90d"
+  ],
+  "note": "label (trend_direction == down) is a proxy; 90-day totals overlap the label windows; no time-aware split possible on the starter file"
+}
